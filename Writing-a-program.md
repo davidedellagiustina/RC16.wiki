@@ -6,6 +6,6 @@ There are few, strict rules:
  - Comments can be written with a trailing `#`.
  - BE CAREFUL! When using the `put` command, the loaded address MUST be declared inside the `.data` section.
 
-Available registers: R0-R7, SP=R5, LR=R6, PC=R7.
+Available registers: `R0`-`R7`, `SP`=`R5`, `LR`=`R6`, `PC`=`R7`.
 
 Available conditionals: `AL` (always), `EQ` (equal), `NE` (not equal), `LT` (less than), `LE` (less or equal), `GT` (greater than), `GE` (greater or equal), `VS` (ALU overflow), `VC` (no ALU overflow), `CS` (carry set), `CC` (carry clear).
