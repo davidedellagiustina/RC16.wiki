@@ -1,5 +1,3 @@
-TODO.
-
 There are few, strict rules:
  - There are two sections, the `.data` and `.prgm` ones. Data sections must come before the program section.
  - Labels are formatted as `&label` and followed by a `=` sign if the data is on the same line (this can be done only in `.data` section!).
@@ -7,3 +5,7 @@ There are few, strict rules:
  - You can recall a certain label (for using it in a `put`, `set` or`jmp` command) using the syntax `$label`.
  - Comments can be written with a trailing `#`.
  - BE CAREFUL! When using the `put` command, the loaded address MUST be declared inside the `.data` section.
+
+Available registers: R0-R7, SP=R5, LR=R6, PC=R7.
+
+Available conditionals: `AL` (always), `EQ` (equal), `NE` (not equal), `LT` (less than), `LE` (less or equal), `GT` (greater than), `GE` (greater or equal), `VS` (ALU overflow), `VC` (no ALU overflow), `CS` (carry set), `CC` (carry clear).
