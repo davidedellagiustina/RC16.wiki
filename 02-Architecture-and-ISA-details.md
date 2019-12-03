@@ -81,15 +81,65 @@ The hardware can execute a really basic micro-operations set, composed of 6 micr
 
 ### `MOV`
 
+Can be used for different purposes. Support conditioned execution.
+
+**From register to register:**
+
+| Op-cpde | Condition | Reg/Mem | Source register | Destination register |     |
+| ---     | ---       | ---     | ---             | ---                  | --- |
+| 01      | XXXX      | 0       | XXXX            | XXXX                 | 0   |
+
+**From register to memory:**
+
+| Op-cpde | Condition | Reg/Mem | R/W | Source register |      |
+| ---     | ---       | ---     | --- | ---             | ---  |
+| 01      | XXXX      | 1       | 1   | XXXX            | 0000 |
+
+**From memory to register:**
+
+| Op-cpde | Condition | Reg/Mem | R/W | Destination register |      |
+| ---     | ---       | ---     | --- | ---                  | ---  |
+| 01      | XXXX      | 1       | 0   | XXXX                 | 0000 |
+  
 ### `SET`
+
+Set an immediate value (6 bits) into a register. Support conditioned execution.
+
+| Op-code | Condition | Register | Immediate value |
+| ---     | ---       | ---      | ---             |
+| 10      | XXXX      | XXXX     | XXXXXX          |
 
 ### `EXC`
 
+Execute an ALU operation (operands in `A` and `B` registers, output in `OUT` register). Support conditioned execution.
+
+| Op-code | Condition | ALU op-code | `¬B` | Set flags |       |
+| ---     | ---       | ---         | ---  | ---       | ---   |
+| 11      | XXXX      | XXX         | X    | X         | 00000 |
+
 ### `LJR`
+
+Load jump register (`JR`) with a 14-bit address (offset inside code segment). Doesn't support conditioned execution.
+
+| Op-code | Offset         | Op-code |
+| ---     | ---            | ---     |
+| 0       | XXXXXXXXXXXXXX | 1       |
 
 ### `NOP`
 
+Do nothing. Support conditioned execution.
+
+| Op-code | Condition |            |
+| ---     | ---       | ---        |
+| 00      | XXXX      | 0000000000 |
+
 ### `HLT`
+
+Halt program and computer execution. Support conditioned execution.
+
+| Op-code | Condition |            |
+| ---     | ---       | ---        |
+| 00      | XXXX      | 1000000000 |
 
 ## Instruction set
 
@@ -97,7 +147,7 @@ All the instructions can be executed conditionally. All the instructions involvi
 
 | Instruction name | Operand 1 | Operand 2    | Operand 3     | Description |
 | ---              | ---       | ---          | ---           | --- |
-| `SET`            | `<reg>`   | `<val>`      | -             | Set immediate value <val>` into `<reg>` (max value is 32) |
+| `SET`            | `<reg>`   | `<val>`      | -             | Set immediate value `<val>` into `<reg>` (max value is 32) |
 | `PUT`            | `<reg>`   | `<addr>`     | -             | Set 16-bit immediate address into `<reg>` |
 | `MOV`            | `<reg-1>` | `<reg-2>`    | -             | Move a value from `<reg-2>` to `<reg-1>` |
 | `LDR`            | `<reg>`   | `<reg-addr>` | -             | Load into `<reg>` the value in memory at position `<reg-addr>` |
