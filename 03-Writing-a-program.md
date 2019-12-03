@@ -6,4 +6,4 @@ There are few, strict rules:
  - Comments can be written with a trailing `#`, but they cannot be placed at the end of a line (i.e. a line containing a comment must not contain also an instruction before the comment).
  - BE CAREFUL! When using the `put` command, the loaded address MUST be declared inside the `.data` section.
 
-FOr further details check the example programs in the `programs` folder.
+For further details check the example programs in the `programs` folder.
