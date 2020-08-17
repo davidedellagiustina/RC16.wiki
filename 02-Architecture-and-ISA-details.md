@@ -152,7 +152,7 @@ All the instructions can be executed conditionally. All the instructions involvi
 | `MOV`            | `<reg-1>` | `<reg-2>`    | -             | Move a value from `<reg-2>` to `<reg-1>` |
 | `LDR`            | `<reg>`   | `<reg-addr>` | -             | Load into `<reg>` the value in memory at position `<reg-addr>` |
 | `STR`            | `<reg>`   | `<reg-addr>` | -             | Store value in `<reg>` in memory at position `<reg-addr>` |
-| `ADD`            | `<reg-1>` | `<reg-2>`    | `<reg-3>`     | Add `<reg-2>` and `<reg-3>` into `<reg-1> |
+| `ADD`            | `<reg-1>` | `<reg-2>`    | `<reg-3>`     | Add `<reg-2>` and `<reg-3>` into `<reg-1>` |
 | `SUB`            | `<reg-1>` | `<reg-2>`    | `<reg-3>`     | Subtract `<reg-3>` from `<reg-2>` into `<reg-1>` |
 | `AND`            | `<reg-1>` | `<reg-2>`    | `<reg-3>`     | Bitwise and `<reg-2>` and `<reg-3>` into `<reg-1>` |
 | `ORR`            | `<reg-1>` | `<reg-2>`    | `<reg-3>`     | Birwise or `<reg-2>` and `<reg-3>` into `<reg-1>` |
